@@ -444,6 +444,15 @@
       background: var(--arena); color: var(--petroleo); font-size: 14px; cursor: pointer;
     }
 
+    .btn-avisos {
+      min-height: 46px; border: 2px solid var(--petroleo-2); border-radius: 12px;
+      background: #CFE3E4; color: var(--petroleo);
+      font-weight: 800; font-size: 15px; font-family: inherit; cursor: pointer;
+    }
+    .btn-avisos:disabled { opacity: .6; cursor: wait; }
+    .avisos-msg { font-size: 13px !important; color: #2F5A27 !important; font-weight: 700; min-height: 0; }
+    .avisos-msg:empty { display: none; }
+
     @keyframes aparecer { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 
     /* Avisos */
@@ -695,6 +704,8 @@
     <h2 id="graciasTitulo">¡Gracias por tu reporte!</h2>
     <p>Lo recibimos. Un rescatista de Fauna Santa Fe lo va a revisar y, si hace falta, va al lugar.</p>
     <p class="gracias-tip">Mientras tanto, mantené distancia del animal y no intentes agarrarlo. Cuando el rescatista tome tu reporte, te va a aparecer un aviso acá.</p>
+    <button type="button" class="btn-avisos" id="btnAvisos" hidden>🔔 Avisame en el celular cuando lo tomen</button>
+    <p class="avisos-msg" id="avisosMsg" aria-live="polite"></p>
     <button type="button" class="btn btn-submit" id="graciasOk">Aceptar</button>
   </div>
 </div>
@@ -767,10 +778,64 @@ function mostrarMensajeRecibido() {
   }, 6000);
 }
 
+// ============================================
+// NOTIFICACIONES PUSH: avisan aunque la app esté cerrada o el celular bloqueado
+// La clave pública VAPID puede estar a la vista; la privada vive solo en Supabase.
+// ============================================
+const VAPID_PUBLIC = 'BDsDFrpZJimhvE8dM2ZIiLu4lbRKnpu7On_wo3VFZY-6TyPGFaCjgBbn9vfWkMIiKnvi74Rcic_MwqSYRYxdblk';
+const pushSoportado = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && /^https:$/.test(location.protocol);
+
+function claveABytes(b64) {
+  const relleno = '='.repeat((4 - b64.length % 4) % 4);
+  const bin = atob((b64 + relleno).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(bin, c => c.charCodeAt(0));
+}
+async function suscribirAvisos(codigo) {
+  if (!pushSoportado || !supabaseClient || !codigo) return false;
+  try {
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sin service worker')), 8000))]);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: claveABytes(VAPID_PUBLIC) });
+    const j = sub.toJSON();
+    const { data, error } = await supabaseClient.rpc('guardar_suscripcion', {
+      p_codigo: codigo, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth
+    });
+    if (error) { console.warn('Avisos:', error.message); return false; }
+    return data === true;
+  } catch (e) { console.warn('Avisos:', e); return false; }
+}
+function prepararBotonAvisos() {
+  const btn = document.getElementById('btnAvisos'), msg = document.getElementById('avisosMsg');
+  btn.hidden = true; msg.textContent = '';
+  const r = leerMiReporte();
+  if (!pushSoportado || !r) return;
+  if (Notification.permission === 'granted') {
+    // ya dio permiso antes: se anota solo para este reporte
+    suscribirAvisos(r.codigo).then(ok => { if (ok) msg.textContent = '🔔 Te vamos a avisar en el celular cuando lo tomen.'; });
+  } else if (Notification.permission === 'default') {
+    btn.hidden = false;
+  }
+}
+document.getElementById('btnAvisos').addEventListener('click', async () => {
+  const btn = document.getElementById('btnAvisos'), msg = document.getElementById('avisosMsg');
+  btn.disabled = true;
+  const permiso = await Notification.requestPermission();
+  if (permiso === 'granted') {
+    const ok = await suscribirAvisos((leerMiReporte() || {}).codigo);
+    btn.hidden = true;
+    msg.textContent = ok ? '🔔 Listo: te avisamos en el celular cuando lo tomen.' : 'No se pudo activar el aviso. Igual lo vas a ver al abrir la app.';
+  } else {
+    btn.hidden = true;
+    msg.textContent = 'Sin avisos en el celular. Vas a ver el estado al abrir la app.';
+  }
+  btn.disabled = false;
+});
+
 // Ventana de agradecimiento después de enviar
 function mostrarGracias() {
   const m = document.getElementById('gracias');
   m.classList.add('abierto');
+  prepararBotonAvisos();
   if (navigator.vibrate) navigator.vibrate(120);
   setTimeout(() => document.getElementById('graciasOk').focus(), 50);
 }
@@ -1044,6 +1109,19 @@ function obtenerUbicacion() {
 
     // a los 10 segundos nos quedamos con la mejor que haya
     setTimeout(() => { if (mejorLat !== null) finalizar(); }, 10000);
+
+    // Si a los 25 segundos no llegó nada (permiso que nunca se mostró, GPS apagado),
+    // dejamos de esperar y explicamos qué revisar, en vez de quedar «buscando» para siempre.
+    setTimeout(() => {
+      if (terminado || mejorLat !== null) return;
+      terminado = true;
+      navigator.geolocation.clearWatch(watchId);
+      info.classList.remove('buscando'); info.classList.add('error');
+      info.innerHTML = '📍 No llega la ubicación. Revisá que la <b>Ubicación</b> del celular esté encendida y que la app tenga permiso '
+        + '(Ajustes → Aplicaciones → Rescate Fauna → Permisos → Ubicación). Después tocá «Actualizar».';
+      buscandoUbicacion = null;
+      resolve(false);
+    }, 25000);
   });
   return buscandoUbicacion;
 }
