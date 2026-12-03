@@ -1805,7 +1805,7 @@ const ubicacion = `
       <td>${media}</td>
 
       <td>
-        <button onclick="abrirMapa(${r.lat}, ${r.lon})" class="btn-mini-tabla" title="Ver en el mapa">📍</button>
+        <a href="https://www.google.com/maps?q=${r.lat},${r.lon}" target="_blank" rel="noopener" class="btn-mini-tabla" title="Ver en el mapa">📍</a>
 
         ${r.estado === "pendiente" ? `
           <button onclick="confirmarEstado(${r.id}, 'en-proceso')" class="btn-mini-tabla btn-accion" title="Pasar a En proceso (avisa al ciudadano)">📩</button>
