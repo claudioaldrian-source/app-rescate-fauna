@@ -1066,7 +1066,7 @@ a.cb-abrir{display:inline-flex;align-items:center;justify-content:center;gap:6px
 #bannerAcompanan{background:#F2E8CF;border:2px solid #7FB069;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .banner-content{justify-content:center}
 .ban-logo{width:64px;height:64px;flex-shrink:0;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#0F3B47;overflow:hidden}
-.ban-logo img{width:100%;height:100%;object-fit:contain}
+.ban-logo img{width:100%;height:100%;object-fit:cover}
 .ban-txt{min-width:0}
 .ban-txt b{display:block;font-size:20px;color:#0F3B47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ban-txt p,.banner-content>p{color:#174652!important;font-size:14px!important;margin:2px 0 0!important}
@@ -1074,13 +1074,16 @@ a.cb-abrir{display:inline-flex;align-items:center;justify-content:center;gap:6px
 .banner-indicators .indicator.active{background:#0F3B47}
 /* banner tan alto como la columna de hora + botones */
 #bannerAcompanan{height:170px;width:520px}
-.banner-slide{padding:12px 22px}
-.banner-content{gap:20px}
-.ban-logo{width:120px;height:120px;border-radius:16px;font-size:36px}
+.banner-slide{padding:8px 16px}
+.banner-content{gap:14px}
+.ban-logo{width:150px;height:150px;border-radius:16px;font-size:36px}
 .ban-txt b{font-size:28px}
 .ban-txt p,.banner-content>p{font-size:16px!important}
-@media (max-width:1200px){#bannerAcompanan{height:150px;width:400px}.ban-logo{width:96px;height:96px;font-size:28px}.ban-txt b{font-size:22px}}
-@media (max-width:768px){#bannerAcompanan{height:110px;width:100%}.ban-logo{width:72px;height:72px;font-size:22px}.ban-txt b{font-size:18px}}
+.ban-tit{color:#174652;font-size:13.5px;line-height:1.25;margin:4px 0 0;max-width:340px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1200px){.ban-tit{font-size:12.5px;max-width:230px}}
+@media (max-width:768px){.ban-tit{-webkit-line-clamp:1;max-width:60vw}}
+@media (max-width:1200px){#bannerAcompanan{height:150px;width:400px}.ban-logo{width:130px;height:130px;font-size:28px}.ban-txt b{font-size:22px}}
+@media (max-width:768px){#bannerAcompanan{height:110px;width:100%}.ban-logo{width:94px;height:94px;font-size:22px}.ban-txt b{font-size:18px}}
 .controls{background:#F6F2E8;border:1px solid #D6D0C2;box-shadow:0 2px 8px rgba(15,59,71,.08)}
 .stat-card{color:#fff}
 .stat-card.pending{background:linear-gradient(135deg,#D9822B 0%,#C0613B 100%)}
@@ -1162,6 +1165,37 @@ a.cb-abrir{display:inline-flex;align-items:center;justify-content:center;gap:6px
 .conf-si.proceso{background:#174652;color:#fff}
 .conf-si.completo{background:#4E7A3C;color:#fff}
 .conf-si:disabled{opacity:.6;cursor:wait}
+
+/* ============================================ */
+/* COMPLETAR · foto de cierre + nota            */
+/* ============================================ */
+#cierreModal{position:fixed;inset:0;z-index:6600;background:rgba(8,37,45,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#cierreModal.abierto{display:flex}
+.cierre-caja{background:#fff;border-radius:16px;padding:20px 20px 16px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;display:grid;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.cierre-caja h3{font-size:18px;color:#0F3B47;text-align:center;margin:0}
+.cierre-sub{font-size:13px;color:#56655a;text-align:center;margin-top:-4px}
+.cierre-desc{font-size:13.5px;line-height:1.35;color:#2B3A3E;background:#F6F2E8;border-radius:10px;padding:9px 11px}
+.cierre-desc b{color:#0F3B47}
+.cierre-caja label{font-size:13px;font-weight:700;color:#33433a;display:grid;gap:4px}
+.cierre-caja input[type=file]{font-size:13px}
+.cierre-caja textarea{min-height:80px;resize:vertical;padding:8px 10px;border:2px solid #d5ddd2;border-radius:8px;font-size:14px;font-family:inherit;width:100%}
+.cierre-prev{width:100%;max-height:170px;object-fit:cover;border-radius:10px;display:none}
+.cierre-msg{font-size:13px;font-weight:600;min-height:1.1em}
+.cierre-msg.err{color:#c62828}.cierre-msg.ok{color:#2e7d32}
+.cierre-botones{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:2px}
+.cierre-botones button{min-height:46px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+.cierre-no{background:#eceff1;color:#33433a}
+.cierre-si{background:#4E7A3C;color:#fff}
+.cierre-si:disabled{opacity:.6;cursor:wait}
+.cierre-audio{display:grid;gap:6px}
+.cierre-audio-t{font-size:13px;font-weight:700;color:#33433a}
+.cierre-audio-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cierre-grabar{min-height:40px;padding:0 14px;border:none;border-radius:9px;background:#174652;color:#F2E8CF;font-weight:700;font-size:14px;cursor:pointer}
+.cierre-grabar.rec{background:#c62828;animation:cierrePulso 1s infinite}
+@keyframes cierrePulso{50%{opacity:.6}}
+.cierre-audio-subir{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#56655a}
+.cierre-audio-subir input{font-size:12px}
+.cierre-audio-player{width:100%;margin-top:2px}
 
 /* ============================================ */
 /* CÓDIGO DE 4 DÍGITOS (juego / rescate)        */
@@ -1850,6 +1884,7 @@ function abrirMapa(lat, lon) {
 // ============================================
 let confirmacionPendiente = null;
 function confirmarEstado(id, nuevoEstado) {
+  if (nuevoEstado === 'completado') { abrirCierre(id); return; }
   const r = todosLosReportes.find(x => x.id === id) || {};
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const enProceso = nuevoEstado === 'en-proceso';
@@ -1997,7 +2032,7 @@ async function inicializarBanner() {
   let lista = [];
   try {
     const { data, error } = await supabaseClient.from('acompanan')
-      .select('nombre,frase,logo_url,posicion').eq('app', 'rescate').eq('activo', true).order('posicion');
+      .select('nombre,frase,logo_url,posicion,titulo').eq('app', 'rescate').eq('activo', true).order('posicion');
     if (error) throw error;
     lista = data || [];
   } catch (e) { console.warn('Banner:', e); }
@@ -2015,7 +2050,7 @@ async function inicializarBanner() {
     const logo = r.logo_url
       ? `<span class="ban-logo"><img src="${esc(r.logo_url)}" alt="" onerror="this.parentNode.textContent='${ini}'"></span>`
       : `<span class="ban-logo">${ini}</span>`;
-    return `<div class="banner-slide${i === 0 ? ' active' : ''}"><div class="banner-content">${logo}<div class="ban-txt"><b>${esc(r.nombre)}</b>${r.frase ? `<p>${esc(r.frase)}</p>` : ''}</div></div></div>`;
+    return `<div class="banner-slide${i === 0 ? ' active' : ''}"><div class="banner-content">${logo}<div class="ban-txt"><b>${esc(r.nombre)}</b>${r.frase ? `<p>${esc(r.frase)}</p>` : ''}${r.titulo ? `<div class="ban-tit">${esc(r.titulo)}</div>` : ''}</div></div></div>`;
   }).join('');
   puntos.innerHTML = lista.length > 1 ? lista.map((_, i) => `<span class="indicator${i === 0 ? ' active' : ''}" onclick="irASlide(${i})"></span>`).join('') : '';
 
@@ -2292,6 +2327,146 @@ async function pubGuardar(app,pos){
     </div>
   </div>
 </div>
+
+<!-- ============================================ -->
+<!-- COMPLETAR · foto de cierre + nota -->
+<!-- ============================================ -->
+<div id="cierreModal" role="dialog" aria-modal="true" aria-labelledby="cierreTitulo">
+  <div class="cierre-caja">
+    <h3 id="cierreTitulo">✅ Completar rescate</h3>
+    <div class="cierre-sub" id="cierreSub"></div>
+    <div class="cierre-desc" id="cierreDesc" style="display:none"></div>
+    <label>📸 Foto 1 del cierre
+      <input type="file" id="cierreFoto" accept="image/*" capture="environment" onchange="cierrePrevisualizar(this,'cierrePrev')">
+    </label>
+    <img id="cierrePrev" class="cierre-prev" alt="Vista previa 1">
+    <label>📸 Foto 2 del cierre (opcional)
+      <input type="file" id="cierreFoto2" accept="image/*" capture="environment" onchange="cierrePrevisualizar(this,'cierrePrev2')">
+    </label>
+    <img id="cierrePrev2" class="cierre-prev" alt="Vista previa 2">
+    <label>🎥 Video del cierre (opcional)
+      <input type="file" id="cierreVideo" accept="video/*" capture="environment" onchange="cierrePrevVideo(this)">
+    </label>
+    <video id="cierrePrevVid" class="cierre-prev" controls style="display:none"></video>
+    <label>📝 Nota / detalle del cierre
+      <textarea id="cierreNota" maxlength="500" placeholder="Contá qué se hizo, cómo terminó el rescate…"></textarea>
+    </label>
+    <div class="cierre-audio">
+      <span class="cierre-audio-t">🎤 Audio del rescate (opcional)</span>
+      <div class="cierre-audio-fila">
+        <button type="button" id="cierreGrabar" class="cierre-grabar" onclick="cierreToggleGrabar()">● Grabar</button>
+        <label class="cierre-audio-subir">o subir audio<input type="file" id="cierreAudioFile" accept="audio/*" onchange="cierreAudioDesdeArchivo(this)"></label>
+      </div>
+      <audio id="cierreAudioPlayer" class="cierre-audio-player" controls style="display:none"></audio>
+    </div>
+    <div class="cierre-msg" id="cierreMsg"></div>
+    <div class="cierre-botones">
+      <button type="button" class="cierre-no" onclick="cerrarCierre()">Cancelar</button>
+      <button type="button" class="cierre-si" id="cierreGuardar" onclick="guardarCierre()">Guardar y completar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// COMPLETAR RESCATE · sube foto de cierre + nota y marca completado
+// ============================================
+let cierreId = null;
+let cierreMediaRec = null, cierreChunks = [], cierreAudioBlob = null;
+
+function abrirCierre(id){
+  cierreId = id;
+  const r = (todosLosReportes||[]).find(x=>x.id===id) || {};
+  document.getElementById('cierreSub').textContent = 'Reporte #'+id+(r.tipo_animal?(' · '+r.tipo_animal):'');
+  const cEsc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dd=document.getElementById('cierreDesc'); const desc=(r.descripcion||'').trim();
+  if(desc){ dd.innerHTML='<b>📝 Reportó:</b> '+cEsc(desc); dd.style.display='block'; }
+  else { dd.innerHTML=''; dd.style.display='none'; }
+  ['cierreFoto','cierreFoto2','cierreVideo','cierreAudioFile'].forEach(k=>{const el=document.getElementById(k);if(el)el.value='';});
+  document.getElementById('cierreNota').value='';
+  ['cierrePrev','cierrePrev2'].forEach(k=>{const pv=document.getElementById(k);pv.style.display='none';pv.removeAttribute('src');});
+  const vv=document.getElementById('cierrePrevVid'); vv.style.display='none'; vv.removeAttribute('src');
+  cierreAudioBlob=null;
+  const ap=document.getElementById('cierreAudioPlayer'); ap.style.display='none'; ap.removeAttribute('src');
+  const bg=document.getElementById('cierreGrabar'); bg.classList.remove('rec'); bg.textContent='● Grabar';
+  const msg=document.getElementById('cierreMsg'); msg.textContent=''; msg.className='cierre-msg';
+  document.getElementById('cierreModal').classList.add('abierto');
+}
+function cerrarCierre(){
+  try{ if(cierreMediaRec && cierreMediaRec.state==='recording') cierreMediaRec.stop(); }catch(e){}
+  document.getElementById('cierreModal').classList.remove('abierto'); cierreId=null;
+}
+function cierrePrevisualizar(input, destino){
+  const pv=document.getElementById(destino); const f=input.files&&input.files[0];
+  if(!f){pv.style.display='none';return;}
+  pv.src=URL.createObjectURL(f); pv.style.display='block';
+}
+function cierrePrevVideo(input){
+  const vv=document.getElementById('cierrePrevVid'); const f=input.files&&input.files[0];
+  if(!f){vv.style.display='none';return;}
+  vv.src=URL.createObjectURL(f); vv.style.display='block';
+}
+function cierreAudioDesdeArchivo(input){
+  const f=input.files&&input.files[0]; if(!f) return;
+  cierreAudioBlob=f;
+  const ap=document.getElementById('cierreAudioPlayer'); ap.src=URL.createObjectURL(f); ap.style.display='block';
+}
+async function cierreToggleGrabar(){
+  const btn=document.getElementById('cierreGrabar'), msg=document.getElementById('cierreMsg');
+  if(cierreMediaRec && cierreMediaRec.state==='recording'){ cierreMediaRec.stop(); return; }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    cierreChunks=[]; cierreMediaRec=new MediaRecorder(stream);
+    cierreMediaRec.ondataavailable=e=>{ if(e.data && e.data.size) cierreChunks.push(e.data); };
+    cierreMediaRec.onstop=()=>{
+      cierreAudioBlob=new Blob(cierreChunks,{type:(cierreMediaRec.mimeType||'audio/webm')});
+      const ap=document.getElementById('cierreAudioPlayer'); ap.src=URL.createObjectURL(cierreAudioBlob); ap.style.display='block';
+      stream.getTracks().forEach(t=>t.stop());
+      btn.classList.remove('rec'); btn.textContent='● Grabar de nuevo';
+    };
+    cierreMediaRec.start(); btn.classList.add('rec'); btn.textContent='■ Detener';
+  }catch(e){ msg.className='cierre-msg err'; msg.textContent='No se pudo usar el micrófono. Podés subir un audio en su lugar.'; }
+}
+async function cierreSubir(bucket, ruta, archivo){
+  const { error } = await supabaseClient.storage.from(bucket).upload(ruta, archivo, {contentType:archivo.type||'application/octet-stream', upsert:true});
+  if(error) throw error;
+  return supabaseClient.storage.from(bucket).getPublicUrl(ruta).data.publicUrl;
+}
+async function guardarCierre(){
+  if(cierreId==null) return;
+  const btn=document.getElementById('cierreGuardar'), msg=document.getElementById('cierreMsg');
+  const nota=document.getElementById('cierreNota').value.trim();
+  const f1=document.getElementById('cierreFoto').files[0];
+  const f2=document.getElementById('cierreFoto2').files[0];
+  const fv=document.getElementById('cierreVideo').files[0];
+  msg.className='cierre-msg';
+  if(!f1 && !f2 && !fv && !nota && !cierreAudioBlob){ msg.className='cierre-msg err'; msg.textContent='Agregá al menos una foto, un video, una nota o un audio antes de guardar.'; return; }
+  if((f1&&f1.size>6*1024*1024)||(f2&&f2.size>6*1024*1024)){ msg.className='cierre-msg err'; msg.textContent='Alguna foto pesa más de 6 MB. Probá con una más liviana.'; return; }
+  if(fv&&fv.size>50*1024*1024){ msg.className='cierre-msg err'; msg.textContent='El video pesa más de 50 MB. Probá con uno más corto.'; return; }
+  btn.disabled=true; msg.textContent='Guardando…';
+  try{
+    const base='cierre/'+cierreId+'-'+Date.now();
+    const cambios = { estado:'completado', nota_cierre:nota||null, fecha_cierre:new Date().toISOString() };
+    if(f1){ const e=(f1.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,''); cambios.foto_cierre_url = await cierreSubir('fauna-media', base+'-1.'+e, f1); }
+    if(f2){ const e=(f2.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,''); cambios.foto_cierre2_url = await cierreSubir('fauna-media', base+'-2.'+e, f2); }
+    if(fv){ const e=(fv.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,''); cambios.video_cierre_url = await cierreSubir('fauna-media', base+'-video.'+e, fv); }
+    if(cierreAudioBlob){
+      const tipo=cierreAudioBlob.type||'';
+      const ext = tipo.includes('mp4')||tipo.includes('mpeg')?'m4a' : tipo.includes('ogg')?'ogg' : tipo.includes('wav')?'wav' : (cierreAudioBlob.name?cierreAudioBlob.name.split('.').pop().toLowerCase():'webm');
+      cambios.audio_cierre_url = await cierreSubir('fauna-media', base+'-audio.'+ext, cierreAudioBlob);
+    }
+    const { error } = await supabaseClient.from('reportes-fauna').update(cambios).eq('id', cierreId);
+    if(error) throw error;
+    cerrarCierre();
+    cargarReportes();
+  }catch(err){ msg.className='cierre-msg err'; msg.textContent='No se pudo guardar: '+(err.message||err); btn.disabled=false; return; }
+  btn.disabled=false;
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  const m=document.getElementById('cierreModal');
+  if(m){ document.body.appendChild(m); m.addEventListener('click',e=>{if(e.target===m)cerrarCierre();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('abierto'))cerrarCierre();}); }
+});
+</script>
 
 <!-- ============================================ -->
 <!-- CÓDIGO DE 4 DÍGITOS -->

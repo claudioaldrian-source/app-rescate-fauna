@@ -1,10 +1,11 @@
 // Service worker de Reporte Fauna Santa Fe
 // Guarda la app (pantalla, logos, iconos) para que abra rápido aunque haya mala señal.
 // Los reportes y archivos van SIEMPRE directo a Supabase: nunca se guardan acá.
-const VERSION = 'fauna-v11';   // cambiá este número cada vez que subas una versión nueva
+const VERSION = 'fauna-v18';   // cambiá este número cada vez que subas una versión nueva
 const ARCHIVOS = [
   './',
   'index.html',
+  'reportes.html',
   'manifest.json',
   'logo-santafe.png',
   'logo_macla.png',

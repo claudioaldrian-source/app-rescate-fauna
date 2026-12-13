@@ -11,14 +11,17 @@
   const ACTUALIZADO = 'noviembre de 2026';
 
   const css = `
-  .pie-fijo{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
-    min-height:34px;padding:4px 12px calc(4px + env(safe-area-inset-bottom));background:#0F3B47;color:#CFE3E4;
-    font:12px/1.3 'Nunito','Segoe UI',Roboto,sans-serif;box-shadow:0 -2px 8px rgba(0,0,0,.18)}
+  .pie-fijo{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:34px;padding:5px 12px calc(5px + env(safe-area-inset-bottom));background:#0F3B47;color:#CFE3E4;text-align:center;
+    font:11.5px/1.3 'Nunito','Segoe UI',Roboto,sans-serif;box-shadow:0 -2px 8px rgba(0,0,0,.18)}
+  .pie-fijo .pie-linea{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
   .pie-fijo b{color:#F2E8CF}
   .pie-fijo .pie-sep{opacity:.45}
-  .pie-fijo button{background:none;border:none;color:#A9D18E;font:inherit;font-weight:700;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:2px}
+  .pie-fijo a{color:#A9D18E;font-weight:700;text-decoration:none}
+  .pie-fijo a:hover{color:#F2E8CF}
+  .pie-fijo button{background:none;border:none;color:#A9D18E;font:inherit;font-weight:700;cursor:pointer;padding:3px 2px;text-decoration:underline;text-underline-offset:2px}
   .pie-fijo button:hover{color:#F2E8CF}
-  body.con-pie{padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+  body.con-pie{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .pie-modal{position:fixed;inset:0;z-index:20000;background:rgba(8,37,45,.7);display:none;align-items:center;justify-content:center;padding:16px}
   .pie-modal.abierto{display:flex}
   .pie-caja{position:relative;background:#fff;color:#11262B;border-radius:16px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
@@ -31,7 +34,7 @@
   .pie-caja a{color:#1E5B6B;font-weight:700}
   .pie-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:none;border-radius:50%;background:#EDE6D6;color:#0F3B47;font-size:16px;cursor:pointer}
   .pie-ok{display:block;width:100%;margin-top:14px;min-height:44px;border:none;border-radius:10px;background:#0F3B47;color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer}
-  @media (max-width:480px){.pie-fijo{font-size:11px;gap:6px;flex-wrap:nowrap;white-space:nowrap}.pie-largo{display:none}}`;
+  @media (max-width:480px){.pie-fijo{font-size:10.5px;gap:2px}.pie-fijo .pie-linea{gap:5px}.pie-largo{display:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const TEXTOS = {
@@ -82,11 +85,14 @@
 
   const pie = document.createElement('footer');
   pie.className = 'pie-fijo';
-  pie.innerHTML = `<span><span class="pie-largo">Desarrollado por </span><b>Macla-IA</b> · Claudio Aldrian</span>
-    <span class="pie-sep">|</span>
-    <button type="button" data-doc="privacidad">Privacidad</button>
-    <span class="pie-sep">|</span>
-    <button type="button" data-doc="terminos">Términos</button>`;
+  pie.innerHTML = `<div class="pie-linea">Powered by <b>Claudio Aldrian</b> <span class="pie-sep">·</span> MACLA-IA <span class="pie-largo"><span class="pie-sep">·</span> Desarrollador de Soluciones Inteligentes</span> <span class="pie-sep">·</span> <a href="https://macla-ia.netlify.app/" target="_blank" rel="noopener">macla-ia.netlify.app</a></div>
+    <div class="pie-linea">
+      <button type="button" data-doc="privacidad">Política de privacidad</button>
+      <span class="pie-sep">·</span>
+      <button type="button" data-doc="terminos">Bases y condiciones</button>
+      <span class="pie-sep">·</span>
+      <span>© 2026</span>
+    </div>`;
   document.body.appendChild(pie);
   document.body.classList.add('con-pie');
 

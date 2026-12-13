@@ -21,12 +21,12 @@
   const css=`
   .pubr{margin:14px 0 4px;display:grid;gap:8px}
   .pubr-t{text-align:center;font-size:13px;font-weight:800;color:#174652;letter-spacing:.2px}
-  .pubr-fila{display:grid;grid-template-columns:repeat(${CASILLEROS},minmax(0,1fr));gap:8px}
-  .pubr-c{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;background:#fff;border:2px solid #D6D0C2;border-radius:14px;padding:10px 6px;cursor:pointer;font:inherit;color:#11262B;min-height:118px;box-shadow:0 2px 8px rgba(15,59,71,.08);transition:border-color .2s,transform .1s;text-decoration:none}
+  .pubr-fila{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .pubr-c{flex:1 1 150px;max-width:200px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;background:#fff;border:2px solid #D6D0C2;border-radius:14px;padding:7px 6px 6px;cursor:pointer;font:inherit;color:#11262B;box-shadow:0 2px 8px rgba(15,59,71,.08);transition:border-color .2s,transform .1s;text-decoration:none}
   .pubr-c:hover{border-color:#1E5B6B}
   .pubr-c:active{transform:scale(.97)}
   .pubr-c:focus-visible{outline:3px solid #1E5B6B;outline-offset:2px}
-  .pubr-logo{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#EDE6D6;color:#0F3B47;font-weight:900;font-size:18px;overflow:hidden;flex-shrink:0}
+  .pubr-logo{width:74px;height:74px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EDE6D6;color:#0F3B47;font-weight:900;font-size:24px;overflow:hidden;flex-shrink:0}
   .pubr-logo img{width:100%;height:100%;object-fit:contain}
   .pubr-c b{display:block;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
   .pubr-c small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.25;color:#4A5A5E}
@@ -34,11 +34,12 @@
   .pubr-c.libre .pubr-logo{background:#fff;border:2px dashed #9FB7BC;font-size:26px;font-weight:700}
   .pubr-m{position:fixed;inset:0;z-index:99999;background:rgba(8,37,45,.65);display:flex;align-items:center;justify-content:center;padding:16px}
   .pubr-m[hidden]{display:none}
-  .pubr-mc{position:relative;background:#fff;border-radius:18px;max-width:440px;width:100%;max-height:100%;overflow-y:auto;padding:26px 20px 16px;text-align:center;display:grid;gap:12px;color:#11262B}
+  .pubr-mc{position:relative;background:#fff;border-radius:18px;max-width:440px;width:100%;max-height:100%;overflow-y:auto;padding:16px 16px 12px;text-align:center;display:grid;gap:7px;color:#11262B}
   .pubr-mc .pubr-logo{width:150px;height:150px;justify-self:center;border-radius:16px;font-size:44px}
-  .pubr-mc h3{margin:0;font-size:20px;color:#0F3B47}
-  .pubr-mc p{margin:0;font-size:16px;line-height:1.5}
-  .pubr-link{display:inline-block;justify-self:center;background:#0F3B47;color:#F2E8CF;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:12px}
+  .pubr-mc .pubr-logo img{object-fit:cover}
+  .pubr-mc h3{margin:0;font-size:17px;color:#0F3B47}
+  .pubr-mc p{margin:0;font-size:13.5px;line-height:1.4}
+  .pubr-link{display:inline-block;justify-self:center;background:#0F3B47;color:#F2E8CF;text-decoration:none;font-weight:800;font-size:14.5px;padding:10px 18px;border-radius:12px;margin-top:2px}
   .pubr-link[hidden]{display:none}
   .pubr-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:none;background:#EDE6D6;color:#0F3B47;font-size:18px;cursor:pointer}
   .pubr-v{background:none;border:none;color:#174652;text-decoration:underline;font:inherit;cursor:pointer;padding:6px}
@@ -79,7 +80,10 @@
   function pintar(lista){
     const cont=document.getElementById('acompanan');if(!cont)return;
     lista=Array.isArray(lista)?lista.slice(0,CASILLEROS):[];
-    const libres=CASILLEROS-lista.length;
+    // Solo se muestran los que están activos. Los lugares libres NO se muestran
+    // (así, si hay 1 o 2 cargados, no quedan casilleros vacíos al lado).
+    // Si no hay ninguno cargado, se muestra una sola invitación "Tu negocio acá".
+    const libres=lista.length===0?1:0;
 
     const cards=lista.map((s,i)=>
       `<button type="button" class="pubr-c" data-i="${i}">${logoHTML(s)}<b>${esc(s.nombre)}</b>${s.frase?`<small>${esc(s.frase)}</small>`:''}</button>`

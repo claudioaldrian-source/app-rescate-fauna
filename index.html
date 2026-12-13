@@ -53,7 +53,7 @@
        ============================================ */
     .portada {
       position: relative;
-      height: 290px;
+      height: 262px;
       overflow: hidden;
       padding-top: env(safe-area-inset-top);
     }
@@ -70,12 +70,12 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 18px 12px 0;
+      gap: 6px;
+      padding: 14px 12px 0;
     }
     .logo-header {
-      width: 56px;
-      height: 56px;
+      width: 76px;
+      height: 76px;
       object-fit: contain;
       flex-shrink: 0;
     }
@@ -108,6 +108,18 @@
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
+    }
+    .version-app {
+      position: absolute;
+      right: 14px;
+      bottom: 74px;
+      z-index: 3;
+      color: var(--crema);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+      pointer-events: none;
     }
 
     /* ============================================
@@ -346,6 +358,13 @@
       background: white; color: var(--petroleo-2);
       font-weight: 700; font-size: 13px; font-family: inherit; cursor: pointer;
     }
+    .ver-reportes {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; margin-bottom: 12px; min-height: 42px;
+      border-radius: 10px; background: var(--petroleo); color: var(--crema);
+      font-weight: 700; font-size: 14px;
+    }
+    .ver-reportes:active { opacity: .9; }
 
     /* Descripción con audio al lado del título */
     .fila-label { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
@@ -495,7 +514,7 @@
     }
 
     @media (max-width: 380px) {
-      .logo-header { width: 46px; height: 46px; }
+      .logo-header { width: 64px; height: 64px; }
       .titulo-principal { font-size: 18px; }
       .subtitulo { font-size: 11px; }
       .contacto-macla { font-size: 10px; }
@@ -513,9 +532,12 @@
 <!-- ENCABEZADO -->
 <!-- ============================================ -->
 <div class="portada">
-  <svg class="paisaje" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E5B6B"/><stop offset="1" stop-color="#0F3B47"/></linearGradient></defs><rect width="390" height="250" fill="url(#cielo)"/><circle cx="225" cy="142" r="20" fill="#F2E8CF" opacity=".9"/><rect y="190" width="390" height="60" fill="#0B3039"/><path d="M20 198h60" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M50 206h70" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M80 214h80" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M110 222h90" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M140 230h100" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M170 238h110" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M229 200q0 -24.5 -4 -49" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="229" cy="151" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M234 200q-5 -37.0 1 -74" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M245 200q2 -21.5 -1 -43" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M248 200q0 -22.5 2 -45" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="248" cy="155" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M255 200q-5 -27.5 4 -55" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M265 200q3 -21.5 -3 -43" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M270 200q4 -40.0 -4 -80" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="270" cy="120" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M280 200q0 -38.5 -4 -77" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M284 200q2 -21.0 -2 -42" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M292 200q-4 -33.0 4 -66" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="292" cy="134" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M297 200q-2 -38.0 4 -76" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M310 200q-4 -41.5 -3 -83" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M315 200q4 -38.0 -1 -76" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="315" cy="124" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M320 200q2 -23.0 -3 -46" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M329 200q3 -21.5 -1 -43" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M335 200q2 -41.5 2 -83" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="335" cy="117" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M345 200q1 -30.0 3 -60" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M348 200q-3 -29.5 -2 -59" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M358 200q-3 -44.5 -3 -89" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="358" cy="111" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M364 200q2 -29.5 3 -59" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M369 200q1 -43.0 0 -86" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M378 200q-5 -22.0 4 -44" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="378" cy="156" rx="2.6" ry="7" fill="#5C8A4A"/><g fill="#08252D"><ellipse cx="150" cy="160" rx="24" ry="11" transform="rotate(-12 150 160)"/><path d="M168 152C178 132 168 118 176 104L181 106C176 120 186 134 174 156Z"/><circle cx="180" cy="102" r="6"/><path d="M184 100L206 104L184 105Z"/></g><path d="M146 170L144 198M156 170L158 198" stroke="#08252D" stroke-width="2.4"/></svg>
+  <svg class="paisaje" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E5B6B"/><stop offset="1" stop-color="#0F3B47"/></linearGradient></defs><rect width="390" height="250" fill="url(#cielo)"/><g transform="translate(195 250) scale(1.14) translate(-195 -250)"><circle cx="225" cy="142" r="22" fill="#F2E8CF" opacity=".9"/><rect y="190" width="390" height="60" fill="#0B3039"/><path d="M20 198h60" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M50 206h70" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M80 214h80" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M110 222h90" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M140 230h100" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M170 238h110" stroke="#2C6E7D" stroke-width="2" stroke-linecap="round"/><path d="M229 200q0 -24.5 -4 -49" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="229" cy="151" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M234 200q-5 -37.0 1 -74" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M245 200q2 -21.5 -1 -43" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M248 200q0 -22.5 2 -45" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="248" cy="155" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M255 200q-5 -27.5 4 -55" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M265 200q3 -21.5 -3 -43" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M270 200q4 -40.0 -4 -80" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="270" cy="120" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M280 200q0 -38.5 -4 -77" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M284 200q2 -21.0 -2 -42" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M292 200q-4 -33.0 4 -66" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="292" cy="134" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M297 200q-2 -38.0 4 -76" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M310 200q-4 -41.5 -3 -83" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M315 200q4 -38.0 -1 -76" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="315" cy="124" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M320 200q2 -23.0 -3 -46" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M329 200q3 -21.5 -1 -43" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M335 200q2 -41.5 2 -83" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="335" cy="117" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M345 200q1 -30.0 3 -60" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M348 200q-3 -29.5 -2 -59" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M358 200q-3 -44.5 -3 -89" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="358" cy="111" rx="2.6" ry="7" fill="#5C8A4A"/><path d="M364 200q2 -29.5 3 -59" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M369 200q1 -43.0 0 -86" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><path d="M378 200q-5 -22.0 4 -44" stroke="#7FB069" stroke-width="2" fill="none" opacity=".85"/><ellipse cx="378" cy="156" rx="2.6" ry="7" fill="#5C8A4A"/><g transform="translate(136 198) scale(1.15) translate(-150 -198)"><g fill="#08252D"><ellipse cx="150" cy="160" rx="24" ry="11" transform="rotate(-12 150 160)"/><path d="M168 152C178 132 168 118 176 104L181 106C176 120 186 134 174 156Z"/><circle cx="180" cy="102" r="6"/><path d="M184 100L206 104L184 105Z"/></g><path d="M146 170L144 198M156 170L158 198" stroke="#08252D" stroke-width="2.4"/></g></g></svg>
   <div class="header">
-    <img src="logo-santafe.png" class="logo-header" alt="Rescate Fauna">
+    <a class="contacto-macla" href="https://wa.me/5493482636212" target="_blank" rel="noopener">
+      <img src="logo-santafe.png" class="logo-header" alt="Rescate Fauna">
+      <span>3482-636212</span>
+    </a>
 
     <div class="header-text">
       <h1 class="titulo-principal">Reporte Fauna Santa Fe</h1>
@@ -527,6 +549,7 @@
       <span>3482-530384</span>
     </a>
   </div>
+  <div class="version-app">v18</div>
 </div>
 
 <div class="container">
@@ -581,6 +604,9 @@
         <div class="usuario-datos"><b id="uNombre"></b><span id="uTel"></span></div>
         <button type="button" class="usuario-cambiar" id="btnCambiarDatos">Cambiar</button>
       </div>
+
+      <!-- Ver la página pública de reportes -->
+      <a href="reportes.html" class="ver-reportes">📋 Ver los reportes</a>
 
       <!-- Tipo de animal -->
       <div class="form-group">
