@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportes · Fauna Santa Fe</title>
+<style>
+  :root{
+    --petroleo:#0F3B47; --petroleo-2:#174652; --arena:#EDE6D6; --crema:#F2E8CF;
+    --junco:#7FB069; --ocre:#C9762B; --tinta:#11262B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Nunito','Segoe UI',Roboto,sans-serif;background:var(--arena);color:var(--tinta);
+    padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+
+  .tope{background:linear-gradient(120deg,#0F3B47,#174652 60%,#1E5B6B);color:var(--crema);
+    padding:16px 14px 14px;box-shadow:0 2px 12px rgba(15,59,71,.35);border-bottom:3px solid var(--junco)}
+  .tope-fila{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .volver{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    background:#ffffff22;color:var(--crema);font-weight:700;font-size:13px;padding:8px 12px;border-radius:9px}
+  .volver:active{background:#ffffff33}
+  .tope h1{font-size:21px;line-height:1.15;color:var(--crema)}
+  .tope p{font-size:13px;color:#CFE3E4;margin-top:2px}
+
+  .barra{max-width:900px;margin:12px auto 0;padding:0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .barra label{font-size:13px;font-weight:700;color:var(--petroleo)}
+  .barra select{padding:7px 10px;border:2px solid #D6D0C2;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+  .conteo{font-size:13px;color:#56655a;margin-left:auto}
+
+  .lista{max-width:900px;margin:12px auto 0;padding:0 12px;display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+
+  .rep{background:#fff;border:1px solid #E3DECF;border-radius:14px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(15,59,71,.08);display:flex;flex-direction:column}
+  .rep-top{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+  .rep-animal{font-weight:800;font-size:15px;color:var(--petroleo);flex:1;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap}
+  .b-pendiente{background:#ffcdd2;color:#b71c1c}
+  .b-en-proceso{background:#ffe0b2;color:#e65100}
+  .b-completado{background:#c8e6c9;color:#2e7d32}
+  .rep-meta{padding:0 12px 8px;font-size:12.5px;color:#56655a;display:flex;gap:10px;flex-wrap:wrap}
+  .rep-meta b{color:#33433a}
+  .rep-desc{padding:0 12px 10px;font-size:14px;line-height:1.4;color:#2B3A3E}
+  .rep-foto{width:100%;max-height:260px;object-fit:cover;background:#F6F2E8;cursor:zoom-in;display:block}
+  .rep-video{width:100%;max-height:260px;background:#000;display:block}
+
+  .cierre{margin:0 12px 12px;background:#EEF4EA;border:1px solid #CFE3C5;border-radius:10px;padding:9px 11px}
+  .cierre-t{font-size:12px;font-weight:800;color:#2e7d32;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .cierre-nota{font-size:13.5px;line-height:1.4;color:#2B3A3E}
+  .cierre-img{width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin-top:8px;cursor:zoom-in;display:block}
+  .cierre-video{width:100%;max-height:280px;border-radius:8px;margin-top:8px;background:#000;display:block}
+  .cierre-audioplayer{width:100%;margin-top:8px;display:block}
+  .cierre-fecha{font-size:11.5px;color:#56655a;margin-top:6px}
+
+  .aviso{max-width:900px;margin:30px auto;padding:0 16px;text-align:center;color:#56655a;font-size:15px;line-height:1.5}
+
+  /* visor de imagen a pantalla completa */
+  .zoom{position:fixed;inset:0;z-index:9999;background:rgba(8,37,45,.92);display:none;align-items:center;justify-content:center;padding:16px}
+  .zoom.abierto{display:flex}
+  .zoom img{max-width:94vw;max-height:88vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .zoom-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border:none;border-radius:50%;
+    background:var(--crema);color:var(--petroleo);font-size:20px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+
+  <div class="tope">
+    <div class="tope-fila">
+      <a class="volver" href="index.html">‹ Volver</a>
+      <div>
+        <h1>Reportes de fauna</h1>
+        <p>Lo que reportaron los vecinos y cómo se resolvió</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="barra">
+    <label for="fEstado">Mostrar:</label>
+    <select id="fEstado" onchange="pintar()">
+      <option value="todos">Todos</option>
+      <option value="completado">Resueltos</option>
+      <option value="en-proceso">En camino</option>
+      <option value="pendiente">Pendientes</option>
+    </select>
+    <span class="conteo" id="conteo"></span>
+  </div>
+
+  <div class="lista" id="lista"></div>
+  <div class="aviso" id="aviso">Cargando reportes…</div>
+
+  <div class="zoom" id="zoom"><button class="zoom-x" onclick="cerrarZoom()" aria-label="Cerrar">✕</button><img id="zoomImg" alt="Foto"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://iilefvoxigwozzbzgdzb.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlpbGVmdm94aWd3b3p6YnpnZHpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI2MzE4MTAsImV4cCI6MjA3ODIwNzgxMH0.NK5fR9dsYMlweLAICf4ZWIUVcusho1z3kW0AAfzXwqc';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esVideo=u=>/\.(mp4|webm|ogg|mov|m4v|3gp)(\?|$)/i.test(u||'');
+
+const ANIMALES={
+  vibora:'🐍 Víbora/Serpiente', serpiente:'🐍 Víbora/Serpiente',
+  lagarto:'🦎 Lagarto/Iguana', iguana:'🦎 Lagarto/Iguana', tortuga:'🐢 Tortuga',
+  ave:'🦅 Ave', aves:'🦅 Ave', mamifero:'🦊 Mamífero', mamiferos:'🦊 Mamífero',
+  reptil:'🦎 Reptil', reptiles:'🦎 Reptil',
+  insecto:'🐛 Artrópodo/Insecto', insectos:'🐛 Artrópodo/Insecto',
+  anfibio:'🐸 Anfibio', anfibios:'🐸 Anfibio',
+  muerto:'⚠️ Animal muerto', otro:'❓ Otro'
+};
+const nombreAnimal=t=>{
+  const k=String(t||'').toLowerCase().trim();
+  if(ANIMALES[k]) return ANIMALES[k];
+  return '🐾 '+(k?k.charAt(0).toUpperCase()+k.slice(1):'Animal');
+};
+const ESTADOS={pendiente:'Pendiente','en-proceso':'En camino',completado:'Resuelto'};
+
+let datos=[];
+
+function fechaTxt(f){
+  if(!f) return '';
+  const d=new Date(f);
+  return d.toLocaleDateString('es-AR')+' · '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
+}
+
+function cardHTML(r){
+  const est=r.estado||'pendiente';
+  let cierre='';
+  if(r.foto_cierre_url || r.foto_cierre2_url || r.video_cierre_url || r.nota_cierre || r.audio_cierre_url){
+    cierre = `<div class="cierre">
+      <div class="cierre-t">✅ Lo que hizo el guardafauna</div>
+      ${r.nota_cierre?`<div class="cierre-nota">${esc(r.nota_cierre)}</div>`:''}
+      ${r.audio_cierre_url?`<audio class="cierre-audioplayer" src="${esc(r.audio_cierre_url)}" controls preload="none"></audio>`:''}
+      ${r.foto_cierre_url?`<img class="cierre-img" src="${esc(r.foto_cierre_url)}" alt="Foto del cierre" loading="lazy" onclick="abrirZoom(this.src)">`:''}
+      ${r.foto_cierre2_url?`<img class="cierre-img" src="${esc(r.foto_cierre2_url)}" alt="Foto del cierre" loading="lazy" onclick="abrirZoom(this.src)">`:''}
+      ${r.video_cierre_url?`<video class="cierre-video" src="${esc(r.video_cierre_url)}" controls preload="metadata"></video>`:''}
+      ${r.fecha_cierre?`<div class="cierre-fecha">Resuelto el ${fechaTxt(r.fecha_cierre)}</div>`:''}
+    </div>`;
+  }
+  const lugar=(r.localidad && r.localidad!=='-') ? r.localidad : '';
+  return `<article class="rep">
+    <div class="rep-top">
+      <span class="rep-animal">${esc(nombreAnimal(r.tipo_animal))}</span>
+      <span class="badge b-${est}">${esc(ESTADOS[est]||est)}</span>
+    </div>
+    <div class="rep-meta">
+      <span>🗓️ ${esc(fechaTxt(r.fecha))}</span>
+      ${lugar?`<span>📍 <b>${esc(lugar)}</b></span>`:''}
+    </div>
+    ${r.descripcion?`<div class="rep-desc">${esc(r.descripcion)}</div>`:''}
+    ${cierre}
+  </article>`;
+}
+
+function pintar(){
+  const filtro=document.getElementById('fEstado').value;
+  const lista=document.getElementById('lista');
+  const aviso=document.getElementById('aviso');
+  const arr = filtro==='todos' ? datos : datos.filter(r=>r.estado===filtro);
+  document.getElementById('conteo').textContent = arr.length ? (arr.length+' reporte'+(arr.length===1?'':'s')) : '';
+  if(!arr.length){ lista.innerHTML=''; aviso.style.display='block'; aviso.textContent='No hay reportes para mostrar.'; return; }
+  aviso.style.display='none';
+  lista.innerHTML = arr.map(cardHTML).join('');
+}
+
+function abrirZoom(src){ document.getElementById('zoomImg').src=src; document.getElementById('zoom').classList.add('abierto'); }
+function cerrarZoom(){ document.getElementById('zoom').classList.remove('abierto'); }
+document.getElementById('zoom').addEventListener('click',e=>{ if(e.target.id==='zoom') cerrarZoom(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrarZoom(); });
+
+async function cargar(){
+  const aviso=document.getElementById('aviso');
+  try{
+    const { data, error } = await sb.rpc('reportes_publicos');
+    if(error) throw error;
+    datos = data||[];
+    if(!datos.length){ aviso.textContent='Todavía no hay reportes cargados.'; return; }
+    pintar();
+  }catch(err){
+    console.error(err);
+    aviso.textContent='No se pudieron cargar los reportes. Probá de nuevo en un rato.';
+  }
+}
+cargar();
+</script>
+<script src="pie.js"></script>
+</body>
+</html>
